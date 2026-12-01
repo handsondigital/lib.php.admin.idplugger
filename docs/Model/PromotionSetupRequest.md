@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **client_id** | **int** |  |
 **campaign_id** | **int** |  | [optional]
 **domain** | **string** |  |
+**frontend_domain** | **string** | Domínio público da promoção, onde a API publica o frontend no Cloudflare Pages (o domain continua sendo o do sistema legado, no cPanel). Precisa ser diferente do domain. Omitido &#x3D; setup sem frontend. | [optional]
 **cpanel_username** | **string** |  |
 **cpanel_ip** | **string** |  |
 **cpanel_password** | **string** |  |
