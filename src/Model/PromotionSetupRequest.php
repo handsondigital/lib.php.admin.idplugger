@@ -61,6 +61,7 @@ class PromotionSetupRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'client_id' => 'int',
         'campaign_id' => 'int',
         'domain' => 'string',
+        'frontend_domain' => 'string',
         'cpanel_username' => 'string',
         'cpanel_ip' => 'string',
         'cpanel_password' => 'string',
@@ -84,6 +85,7 @@ class PromotionSetupRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'client_id' => null,
         'campaign_id' => null,
         'domain' => null,
+        'frontend_domain' => null,
         'cpanel_username' => null,
         'cpanel_ip' => null,
         'cpanel_password' => null,
@@ -105,6 +107,7 @@ class PromotionSetupRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'client_id' => false,
         'campaign_id' => true,
         'domain' => false,
+        'frontend_domain' => true,
         'cpanel_username' => false,
         'cpanel_ip' => false,
         'cpanel_password' => false,
@@ -206,6 +209,7 @@ class PromotionSetupRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'client_id' => 'client_id',
         'campaign_id' => 'campaign_id',
         'domain' => 'domain',
+        'frontend_domain' => 'frontend_domain',
         'cpanel_username' => 'cpanel_username',
         'cpanel_ip' => 'cpanel_ip',
         'cpanel_password' => 'cpanel_password',
@@ -227,6 +231,7 @@ class PromotionSetupRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'client_id' => 'setClientId',
         'campaign_id' => 'setCampaignId',
         'domain' => 'setDomain',
+        'frontend_domain' => 'setFrontendDomain',
         'cpanel_username' => 'setCpanelUsername',
         'cpanel_ip' => 'setCpanelIp',
         'cpanel_password' => 'setCpanelPassword',
@@ -248,6 +253,7 @@ class PromotionSetupRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'client_id' => 'getClientId',
         'campaign_id' => 'getCampaignId',
         'domain' => 'getDomain',
+        'frontend_domain' => 'getFrontendDomain',
         'cpanel_username' => 'getCpanelUsername',
         'cpanel_ip' => 'getCpanelIp',
         'cpanel_password' => 'getCpanelPassword',
@@ -320,6 +326,7 @@ class PromotionSetupRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('client_id', $data ?? [], null);
         $this->setIfExists('campaign_id', $data ?? [], null);
         $this->setIfExists('domain', $data ?? [], null);
+        $this->setIfExists('frontend_domain', $data ?? [], null);
         $this->setIfExists('cpanel_username', $data ?? [], null);
         $this->setIfExists('cpanel_ip', $data ?? [], null);
         $this->setIfExists('cpanel_password', $data ?? [], null);
@@ -511,6 +518,40 @@ class PromotionSetupRequest implements ModelInterface, ArrayAccess, \JsonSeriali
             throw new \InvalidArgumentException('non-nullable domain cannot be null');
         }
         $this->container['domain'] = $domain;
+
+        return $this;
+    }
+
+    /**
+     * Gets frontend_domain
+     *
+     * @return string|null
+     */
+    public function getFrontendDomain()
+    {
+        return $this->container['frontend_domain'];
+    }
+
+    /**
+     * Sets frontend_domain
+     *
+     * @param string|null $frontend_domain Domínio público da promoção, onde a API publica o frontend no Cloudflare Pages (o domain continua sendo o do sistema legado, no cPanel). Precisa ser diferente do domain. Omitido = setup sem frontend.
+     *
+     * @return self
+     */
+    public function setFrontendDomain($frontend_domain)
+    {
+        if (is_null($frontend_domain)) {
+            array_push($this->openAPINullablesSetToNull, 'frontend_domain');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('frontend_domain', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['frontend_domain'] = $frontend_domain;
 
         return $this;
     }

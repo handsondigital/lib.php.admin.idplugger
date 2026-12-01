@@ -116,6 +116,15 @@ class PromotionSetupRequestTest extends TestCase
     }
 
     /**
+     * Test attribute "frontend_domain"
+     */
+    public function testPropertyFrontendDomain()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "cpanel_username"
      */
     public function testPropertyCpanelUsername()
@@ -134,9 +143,9 @@ class PromotionSetupRequestTest extends TestCase
     }
 
     /**
-     * Test attribute "cpanel_api_token"
+     * Test attribute "cpanel_password"
      */
-    public function testPropertyCpanelApiToken()
+    public function testPropertyCpanelPassword()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -173,6 +182,24 @@ class PromotionSetupRequestTest extends TestCase
      * Test attribute "callback_token"
      */
     public function testPropertyCallbackToken()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "cpanel_ssh_port"
+     */
+    public function testPropertyCpanelSshPort()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "admin_users"
+     */
+    public function testPropertyAdminUsers()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
